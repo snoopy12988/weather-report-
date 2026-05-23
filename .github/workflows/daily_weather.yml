@@ -21,6 +21,4 @@ jobs:
         run: pip install lunar-python
 
       - name: 发送早安日报
-        env:
-          FEISHU_WEBHOOK_URL: ${{ secrets.FEISHU_WEBHOOK_URL }}
         run: python feishu_daily.py
