@@ -1,0 +1,26 @@
+name: 每日天气早安日报
+
+on:
+  schedule:
+    - cron: '0 0 * * *'     # UTC 0:00 = 北京时间 8:00
+  workflow_dispatch:         # 支持手动触发
+
+jobs:
+  weather:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v5
+
+      - name: 设置 Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+
+      - name: 安装依赖
+        run: pip install lunar-python
+
+      - name: 发送早安日报
+        env:
+          FEISHU_WEBHOOK_URL: ${{ secrets.FEISHU_WEBHOOK_URL }}
+        run: python feishu_daily.py
